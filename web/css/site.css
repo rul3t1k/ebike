@@ -1,0 +1,762 @@
+/* =========================================================
+   ЭкоВелоТур — стили проекта (Yii2 + Bootstrap 5)
+   ========================================================= */
+
+/* ---------- 0. Анимации ---------- */
+
+/* Плавное появление страницы при каждой загрузке */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Анимация из трёх шагов: 0% -> 50% -> 100% (кнопка с «волной») */
+@keyframes pulseThreeSteps {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(249, 168, 37, 0.6);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 12px rgba(249, 168, 37, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(249, 168, 37, 0);
+    }
+}
+
+.pulse-button {
+    animation: pulseThreeSteps 2s infinite;
+}
+
+/* Для тех, кто отключил анимацию в системе */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .pulse-button {
+        animation: none;
+    }
+}
+
+/* Ошибки валидации — красным (Bootstrap 4: .invalid-feedback, обычная форма Yii: .help-block) */
+.help-block,
+.invalid-feedback,
+.has-error .help-block {
+    color: #dc3545;
+}
+
+.has-error .form-control,
+.form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+/* ---------- 1. Палитра и переменные Bootstrap ---------- */
+:root {
+    --eco-primary: #2E7D32;
+    --eco-primary-hover: #1B6D24;
+    --eco-moss: #6B8E23;
+    --eco-sky: #4FA3D1;
+    --eco-cta: #F9A825;
+    --eco-cta-hover: #E99B13;
+    --eco-on-cta: #263238;
+    --eco-brown: #5D4037;
+    --eco-surface: #F1F8F2;
+    --eco-card: #FFFFFF;
+    --eco-beige: #F5EFE6;
+    --eco-footer: #1B4D20;
+    --eco-muted: #5B6058;
+    --eco-outline: #DBE6D5;
+    --eco-primary-soft: #E4F2E6;
+    --eco-sky-soft: #E4F3FF;
+    --eco-text: #263238;
+
+    --eco-font-head: 'Montserrat', sans-serif;
+    --eco-font-body: 'Inter', sans-serif;
+    --eco-header-h: 72px;
+
+    /* переопределяем переменные Bootstrap */
+    --bs-primary: #2E7D32;
+    --bs-primary-rgb: 46, 125, 50;
+    --bs-link-color: #2E7D32;
+    --bs-link-color-rgb: 46, 125, 50;
+    --bs-link-hover-color: #1B6D24;
+    --bs-link-hover-color-rgb: 27, 109, 36;
+    --bs-body-font-family: var(--eco-font-body);
+    --bs-body-color: var(--eco-text);
+    --bs-body-bg: var(--eco-surface);
+    --bs-border-radius: 8px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--eco-header-h) + 8px);
+}
+
+body {
+    font-family: var(--eco-font-body);
+    background: var(--eco-surface);
+    color: var(--eco-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--eco-font-head);
+    font-weight: 700;
+}
+
+/* Отступ под фиксированную шапку */
+#main {
+    padding-top: var(--eco-header-h);
+}
+
+.page-container {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+.material-symbols-outlined {
+    font-size: 24px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* ---------- 2. Кнопки ---------- */
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.btn-primary,
+.btn-success {
+    background-color: var(--eco-primary);
+    border-color: var(--eco-primary);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus {
+    background-color: var(--eco-primary-hover);
+    border-color: var(--eco-primary-hover);
+    color: #fff;
+}
+
+/* Акцентная жёлто-оранжевая кнопка */
+.btn-cta {
+    background-color: var(--eco-cta);
+    border-color: var(--eco-cta);
+    color: var(--eco-on-cta);
+}
+
+.btn-cta:hover,
+.btn-cta:focus,
+.btn-cta:active {
+    background-color: var(--eco-cta-hover);
+    border-color: var(--eco-cta-hover);
+    color: var(--eco-on-cta);
+}
+
+.btn-outline-light:hover {
+    color: var(--eco-footer);
+}
+
+.link-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--eco-primary);
+    text-decoration: none;
+}
+
+.link-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.link-more .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* ---------- 3. Шапка ---------- */
+.navbar-eco {
+    background: var(--eco-primary);
+    min-height: var(--eco-header-h);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-eco .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--eco-footer);
+    color: #fff;
+}
+
+.brand-mark--sm {
+    width: 36px;
+    height: 36px;
+}
+
+.brand-name {
+    font-family: var(--eco-font-head);
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.navbar-eco .nav-link {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.navbar-eco .nav-link:hover,
+.navbar-eco .nav-link.active {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-actions form {
+    margin: 0;
+}
+
+.navbar-actions .logout {
+    padding: 0.5rem 0;
+    text-decoration: none;
+    border: 0;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-eco .navbar-collapse {
+        padding: 16px 0;
+    }
+    .navbar-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+}
+
+/* ---------- 4. Баннер главной ---------- */
+.eco-hero {
+    padding: 64px 0;
+    color: #fff;
+    background-color: var(--eco-footer);
+    background-image:
+        linear-gradient(rgba(27, 77, 32, 0.80), rgba(27, 77, 32, 0.74)),
+        url('../images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+@media (min-width: 992px) {
+    .eco-hero {
+        padding: 96px 0;
+    }
+}
+
+.eco-hero__title {
+    font-size: clamp(1.9rem, 4.5vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.eco-hero__lead {
+    font-size: 1.125rem;
+    max-width: 60ch;
+    margin-bottom: 28px;
+}
+
+/* ---------- 5. Секции ---------- */
+.eco-section {
+    padding: 48px 0;
+}
+
+.eco-section--white {
+    background: var(--eco-card);
+    border-top: 1px solid var(--eco-outline);
+    border-bottom: 1px solid var(--eco-outline);
+}
+
+@media (min-width: 992px) {
+    .eco-section {
+        padding: 64px 0;
+    }
+}
+
+.section-head {
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.section-lead {
+    color: var(--eco-muted);
+    max-width: 65ch;
+    margin-bottom: 0;
+}
+
+/* ---------- 6. Карточки ---------- */
+.eco-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: var(--eco-card);
+    border: 1px solid var(--eco-outline);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.eco-card--surface {
+    background: var(--eco-surface);
+}
+
+.eco-card__img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--eco-primary-soft);
+}
+
+.eco-card__body {
+    flex: 1 1 auto;
+    padding: 24px;
+}
+
+.eco-card__title {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.eco-card__text {
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+    color: var(--eco-muted);
+}
+
+.eco-card__footer {
+    padding: 0 24px 24px;
+}
+
+.eco-card__footer--line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--eco-outline);
+}
+
+.price {
+    font-family: var(--eco-font-head);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--eco-brown);
+}
+
+.route-meta {
+    display: flex;
+    gap: 16px;
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    color: var(--eco-brown);
+}
+
+.route-meta .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Круглая иконка преимущества */
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.icon-circle--green {
+    background: var(--eco-primary-soft);
+    color: var(--eco-footer);
+}
+
+.icon-circle--sky {
+    background: var(--eco-sky-soft);
+    color: #181D17;
+}
+
+/* Бейджи (сложность, тип велосипеда) */
+.badge-soft {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-soft--green {
+    background: var(--eco-primary-soft);
+    color: var(--eco-footer);
+}
+
+.badge-soft--sky {
+    background: var(--eco-sky-soft);
+    color: #181D17;
+}
+
+/* Номер шага */
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--eco-primary);
+    color: #fff;
+    font-family: var(--eco-font-head);
+    font-weight: 600;
+}
+
+/* ---------- 7. Призыв к действию ---------- */
+.eco-cta {
+    padding: 48px 0;
+    background: var(--eco-beige);
+}
+
+.eco-cta .section-lead {
+    color: var(--eco-brown);
+}
+
+@media (min-width: 992px) {
+    .eco-cta {
+        padding: 64px 0;
+    }
+}
+
+/* ---------- 8. Подвал ---------- */
+.eco-footer {
+    padding: 48px 0 24px;
+    background: var(--eco-footer);
+    color: #F1F8F2;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.footer-brand .brand-mark {
+    background: var(--eco-primary);
+}
+
+.footer-text {
+    max-width: 48ch;
+    font-size: 0.9rem;
+}
+
+.footer-title {
+    margin-bottom: 12px;
+    font-family: var(--eco-font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #F1F8F2;
+}
+
+.footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.footer-links li {
+    margin-bottom: 4px;
+}
+
+.footer-links a {
+    color: #F1F8F2;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--eco-primary);
+    font-size: 0.875rem;
+}
+
+/* ---------- 9. Внутренние страницы и формы Yii2 ---------- */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--eco-primary);
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.2);
+}
+
+.breadcrumb {
+    --bs-breadcrumb-divider-color: var(--eco-muted);
+}
+
+.not-set {
+    color: #c55;
+    font-style: italic;
+}
+
+/* значки сортировки в GridView */
+a.asc:after,
+a.desc:after {
+    content: '';
+    left: 3px;
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border: solid 5px transparent;
+    margin: 4px 4px 2px 4px;
+    background: transparent;
+}
+
+a.asc:after {
+    border-bottom: solid 7px #212529;
+    border-top-width: 0;
+}
+
+a.desc:after {
+    border-top: solid 7px #212529;
+    border-bottom-width: 0;
+}
+
+.grid-view th {
+    white-space: nowrap;
+}
+
+.hint-block {
+    display: block;
+    margin-top: 5px;
+    color: #999;
+}
+
+.error-summary {
+    color: #a94442;
+    background: #fdf7f7;
+    border-left: 3px solid #eed3d7;
+    padding: 10px 20px;
+    margin: 0 0 15px 0;
+}
+
+/* ---------- 10. Совместимость с Bootstrap 4 ---------- */
+a {
+    color: var(--eco-primary);
+}
+
+a:hover {
+    color: var(--eco-primary-hover);
+}
+
+.btn-cta,
+.btn-primary,
+.btn-success,
+.btn-outline-light,
+.navbar-eco a,
+.footer-links a,
+.footer-brand {
+    text-decoration: none;
+}
+
+/* отступы между колонками (аналог g-4 из Bootstrap 5) */
+.row.g-4 {
+    margin-right: -12px;
+    margin-left: -12px;
+}
+
+.row.g-4 > [class*="col"] {
+    padding: 12px;
+}
+
+/* отступы между элементами flex (аналог gap-* из Bootstrap 5) */
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 16px; }
+.gap-4 { gap: 24px; }
+
+/* ---------- 11. Каталог велосипедов ---------- */
+.page-head {
+    padding: 40px 0 24px;
+}
+
+.page-head .breadcrumb {
+    padding: 0;
+    margin-bottom: 12px;
+    background: transparent;
+    font-size: 0.875rem;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 16px 16px 8px;
+    background: var(--eco-card);
+    border: 1px solid var(--eco-outline);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.filter-chip {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 8px 16px;
+    border: 1px solid var(--eco-outline);
+    border-radius: 999px;
+    background: var(--eco-surface);
+    color: var(--eco-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.filter-chip:hover {
+    background: var(--eco-primary-soft);
+    color: var(--eco-text);
+    text-decoration: none;
+}
+
+.filter-chip.active {
+    background: var(--eco-primary);
+    border-color: var(--eco-primary);
+    color: #fff;
+}
+
+.filter-bar .count {
+    margin-bottom: 8px;
+    color: var(--eco-muted);
+    font-size: 0.875rem;
+}
+
+.pagination .page-link {
+    color: var(--eco-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--eco-primary);
+    border-color: var(--eco-primary);
+    color: #fff;
+}
+
+/* ---------- 12. Форма заявки ---------- */
+.form-card {
+    padding: 24px;
+    background: var(--eco-card);
+    border: 1px solid var(--eco-outline);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 992px) {
+    .form-card {
+        padding: 32px;
+    }
+}
+
+.form-card label {
+    margin-bottom: 4px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.form-card .form-control {
+    height: auto;
+    padding: 10px 12px;
+    background: var(--eco-surface);
+    border-color: var(--eco-outline);
+    border-radius: 8px;
+}
+
+.form-card .form-group {
+    margin-bottom: 20px;
+}
+
+/* ---------- 13. Админ-панель и уведомления ---------- */
+.admin-tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 20px;
+    background: var(--eco-card);
+    border: 1px solid var(--eco-outline);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    color: var(--eco-text);
+    text-decoration: none;
+}
+
+.admin-tile:hover {
+    border-color: var(--eco-primary);
+    color: var(--eco-text);
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-tile small {
+    display: block;
+    color: var(--eco-muted);
+}
+
+/* flash-сообщения на страницах без контейнера (главная) */
+#main > .alert {
+    width: min(1110px, calc(100% - 30px));
+    margin: 16px auto 0;
+}
